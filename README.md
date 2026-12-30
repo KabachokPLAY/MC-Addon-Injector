@@ -2,7 +2,7 @@
 
 **Fast LAN addon installer (`.mcaddon`, `.mcpack`, `.zip`) for Minecraft: Bedrock Edition on Nintendo Switch (Atmosphère CFW).**
 
-> **English** | [Русская версия ниже](#русская-версия)
+> **English** | [Русская версия ниже](#русская-версия) | [Project Website (GitHub Pages)](https://kabachokplay.github.io/MC-Addon-Injector/)
 
 ![Switch UI Preview (EN)](docs/switch-ui-en.png)
 

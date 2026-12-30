@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MC Addon Injector — Fast LAN .mcaddon / .mcpack Installer for Nintendo Switch</title>
+  <meta name="description" content="MC Addon Injector is a fast Nintendo Switch homebrew (.nro) for Minecraft: Bedrock Edition (0100D71004694000). Install .mcaddon, .mcpack, and .zip resource/behavior packs over LAN via browser — no slow MTP, JKSV, or Checkpoint dump/restore needed.">
+  <meta name="keywords" content="MC Addon Injector, Minecraft Bedrock Nintendo Switch addons, install mcaddon Nintendo Switch, install mcpack Switch, Switch homebrew nro, Minecraft Switch resource packs, behavior packs Switch, Atmosphere CFW, 0100D71004694000, games com.mojang Switch, инжектор аддонов Minecraft Switch">
+  <meta name="author" content="KabachokPLAY">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kabachokplay.github.io/MC-Addon-Injector/">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MC Addon Injector — Fast LAN Addon Installer for Minecraft on Nintendo Switch">
+  <meta property="og:description" content="Install .mcaddon, .mcpack, and .zip packs straight into Minecraft Bedrock on Nintendo Switch over Wi-Fi/LAN from your browser. Native 720p Switch GUI + RU/EN Web UI.">
+  <meta property="og:url" content="https://kabachokplay.github.io/MC-Addon-Injector/">
+  <meta property="og:image" content="https://kabachokplay.github.io/MC-Addon-Injector/switch-ui-en.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MC Addon Injector — Nintendo Switch Homebrew">
+  <meta name="twitter:description" content="Fast LAN .mcaddon / .mcpack installer for Minecraft: Bedrock Edition on Nintendo Switch (Atmosphère CFW).">
+  <meta name="twitter:image" content="https://kabachokplay.github.io/MC-Addon-Injector/switch-ui-en.png">
+
+  <!-- Structured Data for Google Search -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "MC Addon Injector",
+    "alternateName": ["MC-Addon-Injector", "Minecraft Addon Injector Switch"],
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Nintendo Switch (Atmosphère CFW / Horizon OS)",
+    "softwareVersion": "1.0.0",
+    "description": "Fast LAN addon installer (.mcaddon, .mcpack, .zip) for Minecraft: Bedrock Edition on Nintendo Switch with a built-in Web UI and native 720p Switch GUI.",
+    "url": "https://kabachokplay.github.io/MC-Addon-Injector/",
+    "downloadUrl": "https://github.com/KabachokPLAY/MC-Addon-Injector/releases/latest/download/MCAddonInjector.nro",
+    "codeRepository": "https://github.com/KabachokPLAY/MC-Addon-Injector",
+    "license": "https://opensource.org/licenses/MIT",
+    "screenshot": [
+      "https://kabachokplay.github.io/MC-Addon-Injector/switch-ui-en.png",
+      "https://kabachokplay.github.io/MC-Addon-Injector/switch-ui-ru.png"
+    ],
+    "author": {
+      "@type": "Person",
+      "name": "KabachokPLAY",
+      "url": "https://github.com/KabachokPLAY"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0d1219;
+      --card: #161f2c;
+      --border: #28374d;
+      --text: #eff4fb;
+      --muted: #94a6bf;
+      --green: #3ecf8e;
+      --cyan: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 36px 20px 64px; }
+    .hero { text-align: center; margin-bottom: 36px; }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: #123326; color: var(--green); border: 1px solid #3ecf8e55;
+      font-size: 13px; font-weight: 700; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(28px, 5vw, 44px); font-weight: 800; letter-spacing: -0.4px; margin-bottom: 12px; }
+    .lead { font-size: 17px; color: var(--muted); max-width: 720px; margin: 0 auto 24px; }
+    .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .btn {
+      display: inline-block; padding: 12px 22px; border-radius: 10px;
+      font-weight: 700; font-size: 15px; text-decoration: none; transition: .15s;
+    }
+    .btn-primary { background: var(--green); color: #052014; }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--cyan); }
+    .shots {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px; margin: 32px 0;
+    }
+    .shots figure {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden;
+    }
+    .shots img { width: 100%; display: block; height: auto; }
+    .shots figcaption { padding: 10px 14px; font-size: 13px; color: var(--muted); text-align: center; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px; margin: 24px 0 36px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px;
+    }
+    .card h2 { font-size: 17px; margin-bottom: 8px; color: var(--text); }
+    .card p, .card li { font-size: 14px; color: var(--muted); }
+    .section {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px; margin-bottom: 20px;
+    }
+    .section h2 { font-size: 20px; margin-bottom: 12px; color: var(--cyan); }
+    .section ol, .section ul { padding-left: 20px; }
+    .section li { margin-bottom: 6px; color: var(--text); font-size: 15px; }
+    code {
+      background: #0b1017; border: 1px solid var(--border);
+      padding: 2px 6px; border-radius: 6px; font-size: 13px; color: var(--green);
+    }
+    footer {
+      text-align: center; margin-top: 40px; padding-top: 20px;
+      border-top: 1px solid var(--border); color: var(--muted); font-size: 13px;
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div class="badge">Nintendo Switch Homebrew (.nro) • v1.0.0</div>
+      <h1>MC Addon Injector</h1>
+      <p class="lead">
+        Fast LAN installer for <strong>.mcaddon</strong>, <strong>.mcpack</strong>, and <strong>.zip</strong> packs in
+        <strong>Minecraft: Bedrock Edition</strong> (<code>0100D71004694000</code>) on Nintendo Switch (Atmosphère CFW).
+        Upload one single archive from your PC or phone browser — no slow MTP/FTP small-file copying and no full JKSV/Checkpoint dump &amp; restore.
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/KabachokPLAY/MC-Addon-Injector/releases/latest/download/MCAddonInjector.nro">Download MCAddonInjector.nro (v1.0.0)</a>
+        <a class="btn btn-secondary" href="https://github.com/KabachokPLAY/MC-Addon-Injector">GitHub Repository</a>
+        <a class="btn btn-secondary" href="https://github.com/KabachokPLAY/MC-Addon-Injector/releases">All Releases</a>
+      </div>
+    </header>
+
+    <section class="shots" aria-label="Screenshots">
+      <figure>
+        <img src="switch-ui-en.png" alt="MC Addon Injector native 720p Nintendo Switch GUI (English)" width="1280" height="720">
+        <figcaption>Native 1280×720 Switch GUI (English) — live extraction progress &amp; journal commits</figcaption>
+      </figure>
+      <figure>
+        <img src="switch-ui-ru.png" alt="MC Addon Injector интерфейс на Nintendo Switch (Русский)" width="1280" height="720">
+        <figcaption>Нативный интерфейс 1280×720 на Switch (Русский) — переключение RU/EN кнопкой L</figcaption>
+      </figure>
+    </section>
+
+    <section class="grid" aria-label="Key Features">
+      <article class="card">
+        <h2>Single-File LAN Transfer</h2>
+        <p>Streams your entire <code>.mcaddon</code> / <code>.mcpack</code> / <code>.zip</code> over Wi-Fi/LAN in one transfer and extracts locally on Switch directly into <code>games/com.mojang/</code>.</p>
+      </article>
+      <article class="card">
+        <h2>Smart Bedrock Parser</h2>
+        <p>Reads JSONC <code>manifest.json</code> (with comments &amp; BOM), resolves <code>.lang</code> names, handles nested <code>.mcpack</code> inside <code>.mcaddon</code>, and routes packs into <code>resource_packs</code>, <code>behavior_packs</code>, <code>skin_packs</code>, and <code>world_templates</code>.</p>
+      </article>
+      <article class="card">
+        <h2>Save-Safety Protections</h2>
+        <p>Verifies mounted save layout dynamically, checks free save space pre-flight, commits Horizon OS save journal periodically every 150 files / 8 MB, locks HOME button during writes, and guards against Zip Slip.</p>
+      </article>
+    </section>
+
+    <section class="section">
+      <h2>How to Install Addons on Nintendo Switch</h2>
+      <ol>
+        <li>Download <code>MCAddonInjector.nro</code> from <a style="color:var(--cyan)" href="https://github.com/KabachokPLAY/MC-Addon-Injector/releases">GitHub Releases</a> and copy it to <code>sdmc:/switch/MCAddonInjector/MCAddonInjector.nro</code>.</li>
+        <li>Close Minecraft and open Homebrew Menu via <strong>Title Takeover</strong> (hold <strong>R</strong> while starting any game).</li>
+        <li>Launch <strong>MC Addon Injector</strong> and open the local URL shown on screen (<code>http://192.168.x.x:8080</code>) in a browser on your PC or phone.</li>
+        <li>Drag &amp; drop your <code>.mcaddon</code>, <code>.mcpack</code>, or <code>.zip</code> files, wait for extraction &amp; commits to finish, press <strong>+</strong> to exit, and launch Minecraft.</li>
+      </ol>
+    </section>
+
+    <section class="section" lang="ru">
+      <h2>Русская версия — быстрый инжектор аддонов Minecraft на Nintendo Switch</h2>
+      <p style="color:var(--muted);margin-bottom:12px">
+        Удобная альтернатива долгому копированию тысяч мелких файлов через DBI MTP, Checkpoint или JKSV.
+        Запусти <code>MCAddonInjector.nro</code> на Switch (через Title Takeover с зажатой кнопкой <strong>R</strong>), открой адрес <code>http://192.168.x.x:8080</code> в браузере на ПК или телефоне и перетащи нужный <code>.mcaddon</code> / <code>.mcpack</code> / <code>.zip</code>.
+      </p>
+      <ul>
+        <li>Автоматическая раскладка в <code>resource_packs</code>, <code>behavior_packs</code>, <code>skin_packs</code> и <code>world_templates</code> внутри сейва <code>0100D71004694000</code>.</li>
+        <li>Просмотр и безопасное удаление уже установленных паков прямо из браузера.</li>
+        <li>Двуязычный интерфейс <strong>RU / EN</strong> на самом Switch и в веб-панели.</li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>
+        Open-source under MIT License • Built by <a href="https://github.com/KabachokPLAY">KabachokPLAY</a> •
+        <a href="https://github.com/KabachokPLAY/MC-Addon-Injector">Source Code on GitHub</a>
+      </p>
+    </footer>
+  </main>
+</body>
+</html>
